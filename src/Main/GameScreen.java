@@ -2,38 +2,63 @@ package Main;
 
 import javax.swing.JPanel;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 import java.util.Random;
 
-public class GameScreen extends JPanel {
+public class  GameScreen extends JPanel {
     private final Random random;
+    private BufferedImage img;
+
+    private ArrayList<BufferedImage> sprites = new ArrayList<>();
+
+
+
+
     private int x;
 
-    public GameScreen() {
-        random = new Random();
+    public GameScreen(BufferedImage img) {
+        this.img = img;
 
+        loadSprites();
+
+        random = new Random();
+    }
+
+    private void loadSprites() {
+        for(int y = 0; y < 10; y++) {
+            for(int x = 0; x < 10; x++)
+            {
+                sprites.add(img.getSubimage(x * 32, y*32, 32, 32));
+            }
+        }
     }
 
     public void paintComponent(Graphics g) {
 
         super.paintComponent(g);
 
+        g.drawImage(sprites.get(3), 0, 0, null);
 
-        for (int y = 0; y < 20; y++) {
-            for (int x = 0; x < 20; x++);
+        //g.drawImage(img.getSubimage(32*9, 32, 32, 32), 0, 0, null);
 
-            g.setColor(getRdnColor());
-
-            g.fillRect(x * 32, y * 32, 32, 32);
-        }
+        //for (int y = 0; y < 20; y++) {
+        //    for (int x = 0; x < 20; x++) {
+        //
+        //        g.setColor(getRdnColor());
+        //
+        //        g.fillRect(x * 32, y * 32, 32, 32);
+        //    }
+        // }
     }
 
-    private Color getRdnColor() {
-       int r = random.nextInt(256);
-       int g = random.nextInt(256);
-       int b = random.nextInt(256);
+    //private Color getRdnColor() {
+    //   int r = random.nextInt(256);
+    //   int g = random.nextInt(256);
+    //   int b = random.nextInt(256);
 
-       return new Color(r,g,b);
+    //   return new Color(r,g,b);
 
-    }
+    //}
 }
 
