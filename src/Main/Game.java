@@ -70,7 +70,7 @@ public class Game extends JFrame implements Runnable {
         // System.out.println("Game Updated!");
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         Game game = new Game();
         game.initInputs();
@@ -111,7 +111,8 @@ public class Game extends JFrame implements Runnable {
             }
 
             if (System.currentTimeMillis() - lastTimeCheck >= 1000) {
-                System.out.println("FPS: " + frames + " | UPS: " + updates);
+
+                //logpoint ohne bug ↓
                 frames = 0;
                 updates = 0;
                 lastTimeCheck = System.currentTimeMillis();
